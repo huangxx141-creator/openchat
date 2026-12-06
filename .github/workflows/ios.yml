@@ -108,4 +108,5 @@ jobs:
           project=apps/openchat_ios/OpenChatIOS.xcodeproj
           derived="$RUNNER_TEMP/openchat-ios-simulator-derived"
           xcodebuild -project "$project" -scheme OpenChatIOS -configuration Debug \
-            -destination "$OPENCHAT_TEST_DESTINATION" -derivedDataPath "$derived" -parallel-testing-enabled NO test
+            -destination "$OPENCHAT_TEST_DESTINATION" -derivedDataPath "$derived" \
+            ONLY_ACTIVE_ARCH=YES -parallel-testing-enabled NO test

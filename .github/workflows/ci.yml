@@ -188,20 +188,6 @@ jobs:
             test "$(stat -c%s "$apk")" -lt "$((limit * 1024 * 1024))"
           done
 
-      - name: Build historical Flutter debug APK (CI holds no release identity)
-        working-directory: apps/weiyi_android
-        run: |
-          mkdir -p android/app/src/main/jniLibs
-          cp -R "$RUNNER_TEMP/openchat-jni/." android/app/src/main/jniLibs/
-          flutter pub get
-          flutter build apk --debug
-          APK="build/app/outputs/flutter-apk/app-debug.apk"
-          test -f "$APK"
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            unzip -tqq "$APK" "lib/$abi/libweiyi_ffi.so"
-          done
-          sha256sum "$APK"
-
   android-java-platform-compile:
     name: OpenChat Java Platform Shell Compile
     runs-on: ubuntu-latest
