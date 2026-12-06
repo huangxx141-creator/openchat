@@ -1,0 +1,75 @@
+# 本地私密配置与环境覆盖（含远程构建机地址等，严禁提交）
+.env.local
+.env
+*.jks
+*.keystore
+*.weiyi-provision.json
+.env.*.local
+
+# 发行临时产物目录
+dist/
+
+# Rust 构建产物
+target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Flutter / Dart / Android 构建产物
+build/
+**/build/
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.so
+**/android/.gradle/
+**/android/local.properties
+**/android/app/src/main/jniLibs/
+
+# 显式保留需纳入版本控制的锁定文件与 Golden UI 截图
+xcuserdata/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.ipa
+*.mobileprovision
+*.p12
+*.app.dSYM/
+
+!apps/weiyi_android/pubspec.lock
+!apps/weiyi_android/screenshots/*.png
+
+# 临时测试数据库、日志、密钥材料与本地运维产物
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+*.crt
+!deploy/**/*.example*
+tmp/
+.tmp/
+weiyi-test-data/
+
+# 编辑器与操作系统杂项
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

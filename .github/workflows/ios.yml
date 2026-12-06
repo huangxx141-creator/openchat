@@ -1,0 +1,111 @@
+name: OpenChat iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  ios-xcode:
+    name: iOS device link and simulator UI tests
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select the installed Xcode toolchain
+        run: |
+          set -euo pipefail
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphonesimulator --show-sdk-version
+
+      - name: Install Rust targets for this runner architecture
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - name: Add Intel simulator target when the host needs it
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            arm64) target=aarch64-apple-ios-sim ;;
+            x86_64) target=x86_64-apple-ios ;;
+            *) echo "Unsupported macOS host architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          rustup target add "$target"
+          echo "OPENCHAT_SIM_RUST_TARGET=$target" >> "$GITHUB_ENV"
+
+      - name: Cache Rust iOS build outside the checkout
+        uses: actions/cache@v4
+        with:
+          path: /tmp/openchat-ios-cargo-target
+          key: ios-cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ios-cargo-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Find a real available iPhone Simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          udid="$(python3 - <<'PY'
+          import json, subprocess, sys
+          payload = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          candidates = []
+          for runtime, devices in payload.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and device.get("name", "").startswith("iPhone"):
+                      candidates.append((runtime, "SE" not in device["name"], device["name"], device["udid"]))
+          if not candidates:
+              print("No available iPhone Simulator runtime/device was found.", file=sys.stderr)
+              sys.exit(1)
+          candidates.sort(reverse=True)
+          print(candidates[0][3])
+          print(f"Selected {candidates[0][2]} ({candidates[0][0]})", file=sys.stderr)
+          PY
+          )"
+          xcrun simctl boot "$udid" 2>/dev/null || true
+          xcrun simctl bootstatus "$udid" -b
+          echo "OPENCHAT_TEST_UDID=$udid" >> "$GITHUB_ENV"
+          echo "OPENCHAT_TEST_DESTINATION=platform=iOS Simulator,id=$udid" >> "$GITHUB_ENV"
+
+      - name: Exercise the Swift C ABI and the two-relay chat flow on the host
+        env:
+          CARGO_TARGET_DIR: /tmp/openchat-ios-cargo-target
+        run: |
+          bash apps/openchat_ios/qa/bridge-smoke.sh
+          bash apps/openchat_ios/qa/bridge-e2e.sh
+
+      - name: Build unsigned iPhone device target
+        env:
+          CARGO_TARGET_DIR: /tmp/openchat-ios-cargo-target
+        run: |
+          set -euo pipefail
+          project=apps/openchat_ios/OpenChatIOS.xcodeproj
+          derived="$RUNNER_TEMP/openchat-ios-device-derived"
+          xcodebuild -project "$project" -scheme OpenChatIOS -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          bash apps/openchat_ios/qa/verify-release.sh "$derived/Build/Products/Release-iphoneos/OpenChatIOS.app" IOS
+
+      - name: Run iPhone Simulator UI tests
+        env:
+          CARGO_TARGET_DIR: /tmp/openchat-ios-cargo-target
+        run: |
+          set -euo pipefail
+          project=apps/openchat_ios/OpenChatIOS.xcodeproj
+          derived="$RUNNER_TEMP/openchat-ios-simulator-derived"
+          xcodebuild -project "$project" -scheme OpenChatIOS -configuration Debug \
+            -destination "$OPENCHAT_TEST_DESTINATION" -derivedDataPath "$derived" -parallel-testing-enabled NO test

@@ -1,0 +1,28 @@
+name: weiyi_android
+description: OpenChat Android 邀请制技术预览版客户端（Flutter UI + Rust FFI）
+publish_to: "none"
+version: 0.1.0+2
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Dart C-FFI UTF-8 与原生内存分配辅助库（BSD-3-Clause）
+  ffi: 2.1.3
+  # 离线生成邀请二维码视图（BSD-3-Clause）
+  qr_flutter: 4.1.0
+  # 仅在用户点击“扫一扫”并授予相机权限后挂载的二维码扫描组件（BSD-3-Clause，支持 AGP 9 内置 Kotlin）
+  mobile_scanner: 7.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

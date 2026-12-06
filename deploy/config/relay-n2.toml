@@ -1,0 +1,33 @@
+# OpenChat Relay 备用/双活节点 N2 配置模板
+# 必须与 N1 使用不同的 relay_id、不同的签名密钥、独立的数据目录与证书。
+
+relay_id = "relay-n2-standby"
+bind_addr = "0.0.0.0:8444"
+data_dir = "/var/lib/weiyi-relay/n2"
+active_key_version = 1
+
+# 占位符：实际部署时由 WEIYI_RELAY_SIGNING_KEY_HEX 覆盖（严禁与 N1 复用同一密钥）
+keys = []
+
+[tls]
+cert_path = "/etc/weiyi-relay/tls/n2-fullchain.pem"
+key_path = "/etc/weiyi-relay/tls/n2-privkey.pem"
+
+[limits]
+max_envelope_bytes = 262144
+temp_invite_max_payload_bytes = 65536
+max_mailbox_messages = 1000
+max_mailbox_bytes = 16777216
+max_invite_writes_cap = 16
+max_total_storage_bytes = 268435456
+max_total_envelopes = 100000
+max_retention_ms = 604800000
+max_future_expiry_skew_ms = 900000
+default_page_limit = 50
+max_page_limit = 200
+rate_limit_window_secs = 60
+rate_limit_post_per_window = 300
+rate_limit_get_per_window = 600
+rate_limit_receipt_per_window = 600
+quota_retry_after_secs = 30
+reclaim_interval_ms = 30000

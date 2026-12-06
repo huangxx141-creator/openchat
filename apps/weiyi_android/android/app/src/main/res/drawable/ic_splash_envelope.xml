@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动图中心信封折角矢量标识 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#DCF0E9"
+        android:pathData="M14,18 L47,18 L58,29 L58,51 C58,53.2 56.2,55 54,55 L14,55 C11.8,55 10,53.2 10,51 L10,22 C10,19.8 11.8,18 14,18 Z" />
+    <path
+        android:fillColor="#B2DBD0"
+        android:pathData="M47,18 L47,29 L58,29 Z" />
+    <path
+        android:strokeColor="#17675E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14,18 L47,18 L58,29 L58,51 C58,53.2 56.2,55 54,55 L14,55 C11.8,55 10,53.2 10,51 L10,22 C10,19.8 11.8,18 14,18 Z" />
+    <path
+        android:strokeColor="#17675E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M47,18 L47,29 L58,29 M13,25 L34,40 L52,30" />
+</vector>

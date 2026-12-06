@@ -1,0 +1,39 @@
+[package]
+name = "weiyi-e2e"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "OpenChat M3 独立多进程/双驿站端到端验收矩阵（T01–T13）与量化性能压测套件"
+
+[lib]
+name = "weiyi_e2e"
+path = "src/lib.rs"
+
+[features]
+ios-bridge = ["weiyi-ffi/ios-host"]
+
+[[bin]]
+name = "weiyi-crash-worker"
+path = "src/bin/weiyi_crash_worker.rs"
+
+[[bin]]
+name = "weiyi-app-worker"
+path = "src/bin/weiyi_app_worker.rs"
+
+[dependencies]
+base64 = "0.22"
+hex = "0.4"
+rcgen = "0.13"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rusqlite = { version = "0.37", features = ["bundled-sqlcipher-vendored-openssl"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+uuid = { version = "1", features = ["v4"] }
+weiyi-core = { path = "../weiyi-core" }
+weiyi-ffi = { path = "../weiyi-ffi" }
+weiyi-protocol = { path = "../weiyi-protocol" }
+weiyi-relay = { path = "../weiyi-relay" }

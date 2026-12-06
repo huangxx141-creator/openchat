@@ -1,0 +1,139 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* AppDelegate.swift */; };
+		A10000010000000000000002 /* CoreSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* CoreSession.swift */; };
+		A10000010000000000000003 /* QRScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000003 /* QRScanner.swift */; };
+		A10000010000000000000004 /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* ChatViewController.swift */; };
+		A10000010000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000006 /* Assets.xcassets */; };
+		A10000010000000000000006 /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000007 /* THIRD_PARTY_NOTICES.txt */; };
+		A10000010000000000000007 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* Security.framework */; };
+		A10000010000000000000008 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000010000000000000009 /* AVFoundation.framework */; };
+		A10000010000000000000009 /* OpenChatUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000A /* OpenChatUITests.swift */; };
+		A10000010000000000000010 /* ChatViewController.swift in UITests Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* ChatViewController.swift */; };
+		A10000010000000000000011 = {isa = PBXBuildFile; fileRef = A2000001000000000000000E; };
+		A10000010000000000000012 = {isa = PBXBuildFile; fileRef = A2000001000000000000000E; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000010000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000010000000000000002 /* CoreSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreSession.swift; sourceTree = "<group>"; };
+		A20000010000000000000003 /* QRScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScanner.swift; sourceTree = "<group>"; };
+		A20000010000000000000004 /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		A20000010000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000010000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000010000000000000007 /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = THIRD_PARTY_NOTICES.txt; sourceTree = "<group>"; };
+		A20000010000000000000008 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		A20000010000000000000009 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		A2000001000000000000000A /* OpenChatUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenChatUITests.swift; sourceTree = "<group>"; };
+		A2000001000000000000000D /* OpenChat-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpenChat-Bridging-Header.h; sourceTree = "<group>"; };
+		A2000001000000000000000B /* OpenChatIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenChatIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000001000000000000000C /* OpenChatUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenChatUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000001000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftSnapshot.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+			A10000010000000000000007,
+			A10000010000000000000008,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		A30000010000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000010000000000000001 = {isa = PBXGroup; children = (
+			A40000010000000000000002,
+			A40000010000000000000003,
+			A40000010000000000000004,
+			A40000010000000000000005,
+		A40000010000000000000007,
+		A40000010000000000000006,
+		); sourceTree = "<group>"; };
+		A40000010000000000000002 /* Sources */ = {isa = PBXGroup; children = (
+			A20000010000000000000001,
+			A20000010000000000000002,
+			A20000010000000000000003,
+			A20000010000000000000004,
+			A2000001000000000000000E,
+		); name = Sources; path = Sources; sourceTree = "<group>"; };
+		A40000010000000000000007 /* Bridging Header */ = {isa = PBXGroup; children = (A2000001000000000000000D,); name = "Bridging Header"; sourceTree = "<group>"; };
+		A40000010000000000000003 /* Resources */ = {isa = PBXGroup; children = (
+			A20000010000000000000006,
+			A20000010000000000000007,
+		); name = Resources; path = Resources; sourceTree = "<group>"; };
+		A40000010000000000000004 /* Products */ = {isa = PBXGroup; children = (
+			A2000001000000000000000B,
+			A2000001000000000000000C,
+		); name = Products; sourceTree = "<group>"; };
+		A40000010000000000000005 /* Tests */ = {isa = PBXGroup; children = (
+			A2000001000000000000000A,
+		); name = Tests; path = Tests; sourceTree = "<group>"; };
+		A40000010000000000000006 /* Frameworks */ = {isa = PBXGroup; children = (
+			A20000010000000000000008,
+			A20000010000000000000009,
+		); name = Frameworks; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* OpenChatIOS */ = {isa = PBXNativeTarget; buildConfigurationList = A60000010000000000000001; buildPhases = (
+			A30000010000000000000004,
+			A30000010000000000000007,
+			A30000010000000000000001,
+			A30000010000000000000003,
+		); buildRules = (); dependencies = (); name = OpenChatIOS; productName = OpenChatIOS; productReference = A2000001000000000000000B; productType = "com.apple.product-type.application"; };
+		A50000010000000000000002 /* OpenChatUITests */ = {isa = PBXNativeTarget; buildConfigurationList = A60000010000000000000002; buildPhases = (
+			A30000010000000000000006,
+			A30000010000000000000002,
+		); buildRules = (); dependencies = (A70000010000000000000001,); name = OpenChatUITests; productName = OpenChatUITests; productReference = A2000001000000000000000C; productType = "com.apple.product-type.bundle.ui-testing"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A80000010000000000000001 /* Project object */ = {isa = PBXProject; attributes = { LastSwiftUpdateCheck = 1600; ORGANIZATIONNAME = OpenChat; TargetAttributes = { A50000010000000000000001 = { CreatedOnToolsVersion = 16.0; }; A50000010000000000000002 = { CreatedOnToolsVersion = 16.0; TestTargetID = A50000010000000000000001; }; }; }; buildConfigurationList = A60000010000000000000003; compatibilityVersion = "Xcode 15.0"; developmentRegion = zh_CN; hasScannedForEncodings = 0; knownRegions = (en, zh_CN, Base); mainGroup = A40000010000000000000001; productRefGroup = A40000010000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A50000010000000000000001, A50000010000000000000002); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000010000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+			A10000010000000000000005,
+			A10000010000000000000006,
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A30000010000000000000004 /* Build Rust */ = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputFileListPaths = (); inputPaths = (); name = "Build Rust"; outputFileListPaths = (); outputPaths = ("$(DERIVED_FILE_DIR)/rust/$(PLATFORM_NAME)/$(CONFIGURATION)/libweiyi_ffi.a",); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/bash; shellScript = "\"$SRCROOT/build-rust.sh\""; showEnvVarsInLog = 0; };
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A30000010000000000000006 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000009, A10000010000000000000010, A10000010000000000000012,); runOnlyForDeploymentPostprocessing = 0; };
+		A30000010000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000010000000000000001, A10000010000000000000002, A10000010000000000000003, A10000010000000000000004, A10000010000000000000011,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A70000010000000000000001 = {isa = PBXTargetDependency; target = A50000010000000000000001; targetProxy = A70000010000000000000002; };
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		A70000010000000000000002 = {isa = PBXContainerItemProxy; containerPortal = A80000010000000000000001; proxyType = 1; remoteGlobalIDString = A50000010000000000000001; remoteInfo = OpenChatIOS; };
+/* End PBXContainerItemProxy section */
+
+/* Begin XCBuildConfiguration section */
+		A90000010000000000000001 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../../crates/weiyi-ffi/include"; INFOPLIST_FILE = Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; LIBRARY_SEARCH_PATHS = "$(DERIVED_FILE_DIR)/rust/$(PLATFORM_NAME)/$(CONFIGURATION)"; MARKETING_VERSION = 0.1.0; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ENABLE_USER_SCRIPT_SANDBOXING = NO; OTHER_LDFLAGS = ("-lweiyi_ffi","-lc++","-lz","-liconv","-framework",SystemConfiguration,); PRODUCT_BUNDLE_IDENTIFIER = im.openchat.ios.preview; PRODUCT_NAME = OpenChatIOS; SWIFT_OBJC_BRIDGING_HEADER = OpenChat-Bridging-Header.h; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; };
+		A90000010000000000000002 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; COPY_PHASE_STRIP = NO; CURRENT_PROJECT_VERSION = 1; DEPLOYMENT_POSTPROCESSING = YES; DEVELOPMENT_TEAM = ""; HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../../crates/weiyi-ffi/include"; INFOPLIST_FILE = Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; LIBRARY_SEARCH_PATHS = "$(DERIVED_FILE_DIR)/rust/$(PLATFORM_NAME)/$(CONFIGURATION)"; MARKETING_VERSION = 0.1.0; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ENABLE_USER_SCRIPT_SANDBOXING = NO; OTHER_LDFLAGS = ("-lweiyi_ffi","-lc++","-lz","-liconv","-framework",SystemConfiguration,); PRODUCT_BUNDLE_IDENTIFIER = im.openchat.ios.preview; PRODUCT_NAME = OpenChatIOS; STRIP_INSTALLED_PRODUCT = YES; STRIP_STYLE = "non-global"; SWIFT_OBJC_BRIDGING_HEADER = OpenChat-Bridging-Header.h; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; };
+		A90000010000000000000003 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = { CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = im.openchat.ios.preview.uitests; PRODUCT_NAME = OpenChatUITests; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = OpenChatIOS; }; };
+		A90000010000000000000004 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = { CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; PRODUCT_BUNDLE_IDENTIFIER = im.openchat.ios.preview.uitests; PRODUCT_NAME = OpenChatUITests; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = OpenChatIOS; }; };
+		A90000010000000000000005 /* Debug */ = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; ALWAYS_SEARCH_USER_PATHS = NO; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; }; };
+		A90000010000000000000006 /* Release */ = {isa = XCBuildConfiguration; name = Release; buildSettings = { DEAD_CODE_STRIPPING = YES; STRIP_INSTALLED_PRODUCT = YES; SWIFT_OPTIMIZATION_LEVEL = "-Osize"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; ALWAYS_SEARCH_USER_PATHS = NO; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; }; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000010000000000000001 = {isa = XCConfigurationList; buildConfigurations = (A90000010000000000000001, A90000010000000000000002,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A60000010000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A90000010000000000000003, A90000010000000000000004,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A60000010000000000000003 = {isa = XCConfigurationList; buildConfigurations = (A90000010000000000000005, A90000010000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A80000010000000000000001;
+}

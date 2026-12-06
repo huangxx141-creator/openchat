@@ -1,0 +1,246 @@
+name: OpenChat CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: "1"
+
+jobs:
+  hygiene-and-scope-guard:
+    name: Hygiene, Scripts & Scope Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check shell script syntax
+        run: |
+          shopt -s nullglob
+          for f in deploy/scripts/*.sh deploy/tls/*.sh apps/openchat_android/scripts/*.sh apps/openchat_ios/build-rust.sh apps/openchat_ios/qa/*.sh apps/weiyi_android/scripts/*.sh scripts/*.sh; do
+            echo "Checking $f"
+            bash -n "$f"
+          done
+
+      - name: Verify clean-clone documentation and path index
+        run: bash scripts/check-clean-clone.sh
+
+      - name: Ensure no binary artifacts or local secrets are tracked
+        run: |
+          if git ls-files | grep -E '((^|/)\.env$|\.env\.local$|\.weiyi-provision\.json$|\.jks$|\.keystore$|\.apk$|\.aab$|\.ipa$|\.xcarchive$|\.xcresult$|\.mobileprovision$|\.p12$|\.so$|\.a$|\.dylib$|\.db$|\.sqlite$|\.pem$|\.key$|\.crt$)'; then
+            echo "ERROR: Forbidden binary/secret artifact is tracked in git." >&2
+            exit 1
+          fi
+
+      - name: Validate docs/api-contract.md JSON samples
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          text = pathlib.Path("docs/api-contract.md").read_text(encoding="utf-8")
+          blocks = re.findall(r"```json\n(.*?)\n```", text, re.S)
+          assert len(blocks) >= 9, f"Expected >= 9 JSON blocks, found {len(blocks)}"
+          for idx, block in enumerate(blocks, 1):
+              json.loads(block)
+          print(f"Validated {len(blocks)} JSON contract blocks.")
+          PY
+
+  rust-workspace:
+    name: Rust Workspace (Protocol, Relay, Core, FFI & E2E T01-T13)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install native build dependencies for SQLCipher vendored OpenSSL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config perl
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run full workspace tests (including M0 probes and T01-T13)
+        run: cargo test --workspace --locked -- --test-threads=1
+
+      - name: Run Rust mobile presentation tests
+        run: 'cargo test -p weiyi-ffi --lib --locked mobile::'
+
+      - name: Build release weiyi-relay binary
+        run: cargo build --release -p weiyi-relay --bin weiyi-relay
+
+  flutter-reference-analyze-and-test:
+    name: Flutter Reference Analyze & Widget/Golden Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Dart dependencies
+        working-directory: apps/weiyi_android
+        run: flutter pub get
+
+      - name: Run Flutter static analyzer
+        working-directory: apps/weiyi_android
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        working-directory: apps/weiyi_android
+        run: flutter test
+
+  android-apk-check:
+    name: Rust Android APK and Flutter Reference APK
+    runs-on: ubuntu-latest
+    needs: [rust-workspace, flutter-reference-analyze-and-test]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config perl unzip
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK & NDK r26
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34 platforms;android-36 build-tools;34.0.0 build-tools;36.0.0 ndk;26.3.11579264"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Setup Rust stable with Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Cross-compile libweiyi_ffi.so (arm64-v8a, armeabi-v7a, x86_64)
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/26.3.11579264"
+          export OPENSSL_SRC_PERL="$PWD/scripts/openssl-android-configure.sh"
+          cargo ndk \
+            -t arm64-v8a \
+            -t armeabi-v7a \
+            -t x86_64 \
+            --platform 26 \
+            -o "$RUNNER_TEMP/openchat-jni" \
+            build --profile android-size --locked -p weiyi-ffi --lib
+
+      - name: Verify exported C-ABI symbols across all 3 ABIs
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/26.3.11579264"
+          NM_BIN="$(find "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt" -name llvm-nm -type f | head -n 1)"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            SYMBOLS="$("$NM_BIN" -D --defined-only "$RUNNER_TEMP/openchat-jni/${abi}/libweiyi_ffi.so")"
+            for sym in Java_im_weiyi_android_KeystoreBridge_nativeOpenCore Java_im_weiyi_android_MainActivity_nativeStep Java_im_weiyi_android_MainActivity_nativeClose Java_im_weiyi_android_QrHardware_nativeModules Java_im_weiyi_android_QrHardware_nativeRead weiyi_ffi_version weiyi_core_init weiyi_core_dispatch_json weiyi_core_poll_events_json weiyi_core_free_string weiyi_core_shutdown; do
+              grep -q " $sym$" <<<"$SYMBOLS" || { echo "Missing native symbol in ${abi}: $sym" >&2; exit 1; }
+            done
+            echo "[OK] ${abi}: JNI and C exports verified."
+          done
+
+      - name: Package current Rust APKs with temporary CI identity and check size budgets
+        run: |
+          set -euo pipefail
+          bash apps/openchat_android/scripts/generate_third_party_notices.sh
+          git diff --exit-code -- apps/openchat_android/src/main/assets/THIRD_PARTY_NOTICES.txt
+          key="$RUNNER_TEMP/ci-debug.jks"
+          keytool -genkeypair -keystore "$key" -storetype JKS -storepass android \
+            -alias androiddebugkey -keypass android -dname "CN=OpenChat ephemeral CI" \
+            -keyalg RSA -keysize 2048 -validity 2
+          strip="$ANDROID_HOME/ndk/26.3.11579264/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          for abi in arm64-v8a universal; do
+            apk="$RUNNER_TEMP/OpenChat-$abi.apk"
+            python3 apps/openchat_android/build_preview.py --abi "$abi" --debug-keystore "$key" \
+              --jni "$RUNNER_TEMP/openchat-jni" --strip "$strip" --out "$apk"
+            unzip -tqq "$apk" assets/THIRD_PARTY_NOTICES.txt
+            limit=20; if [[ "$abi" == arm64-v8a ]]; then limit=8; fi
+            test "$(stat -c%s "$apk")" -lt "$((limit * 1024 * 1024))"
+          done
+
+      - name: Build historical Flutter debug APK (CI holds no release identity)
+        working-directory: apps/weiyi_android
+        run: |
+          mkdir -p android/app/src/main/jniLibs
+          cp -R "$RUNNER_TEMP/openchat-jni/." android/app/src/main/jniLibs/
+          flutter pub get
+          flutter build apk --debug
+          APK="build/app/outputs/flutter-apk/app-debug.apk"
+          test -f "$APK"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            unzip -tqq "$APK" "lib/$abi/libweiyi_ffi.so"
+          done
+          sha256sum "$APK"
+
+  android-java-platform-compile:
+    name: OpenChat Java Platform Shell Compile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK platform tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0"
+
+      - name: Compile current Java platform shell against android.jar
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          BT="$SDK/build-tools/36.0.0"
+          PLATFORM="$SDK/platforms/android-36"
+          rm -rf /tmp/openchat-java-compile
+          mkdir -p /tmp/openchat-java-compile/generated /tmp/openchat-java-compile/classes
+          "$BT/aapt2" compile --dir apps/openchat_android/src/main/res \
+            -o /tmp/openchat-java-compile/resources.zip
+          "$BT/aapt2" link -I "$PLATFORM/android.jar" \
+            --manifest apps/openchat_android/src/main/AndroidManifest.xml \
+            --java /tmp/openchat-java-compile/generated \
+            -o /tmp/openchat-java-compile/base.apk \
+            /tmp/openchat-java-compile/resources.zip
+          find apps/openchat_android/src/main/java /tmp/openchat-java-compile/generated \
+            -name '*.java' -print0 \
+            | xargs -0 javac --release 8 -encoding UTF-8 \
+              -classpath "$PLATFORM/android.jar" \
+              -d /tmp/openchat-java-compile/classes
+          test -n "$(find /tmp/openchat-java-compile/classes -name '*.class' -print -quit)"
+          echo "OpenChat Java platform shell compiled against android-36"

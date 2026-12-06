@@ -1,0 +1,104 @@
+# OpenChat Relay HTTPS 双独立节点（N1 / N2）生产编排模板
+#
+# 安全与隐私约定：
+# 1. N1 与 N2 必须使用完全独立的 relay_id、独立的签名密钥、独立的 SQLite WAL 本地卷与独立证书。
+# 2. 【无默认备份卷策略】relay_n1_data / relay_n2_data 仅暂存最多 7 天的不透明密文与防复活墓碑；
+#    严禁对这两个数据卷开启云盘自动快照、定时备份或异地镜像复制，以免已签收/已到期密文突破 7 天删除承诺。
+# 3. 单节点资源硬上限按 1 vCPU / 512 MiB 基线约束，配合 read_only 根文件系统与无特权非 root 运行。
+#
+# 快速启动前请先：
+#   1) 使用 `weiyi-relay gen-secret` 生成 N1 与 N2 各自独立的 32 字节 Hex 密钥，写入 `.env`（勿提交 git）
+#   2) 使用 `deploy/tls/generate-dev-certs.sh`（本地测试）或 Let's Encrypt 签发真实 TLS 证书放到 `deploy/tls/certs/`
+#   3) 运行：`docker compose -f deploy/docker-compose.yml up -d --build`
+
+services:
+  relay-n1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: weiyi-relay:${WEIYI_RELAY_VERSION:-0.1.0}
+    container_name: weiyi-relay-n1
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cpus: "1.0"
+    mem_limit: 512m
+    pids_limit: 128
+    ports:
+      - "${RELAY_N1_PORT:-8443}:8443"
+    environment:
+      WEIYI_RELAY_ID: "${RELAY_N1_ID:-relay-n1-primary}"
+      WEIYI_RELAY_BIND_ADDR: "0.0.0.0:8443"
+      WEIYI_RELAY_DATA_DIR: "/var/lib/weiyi-relay"
+      WEIYI_RELAY_SIGNING_KEY_HEX: "${RELAY_N1_SIGNING_KEY_HEX:?请设置 N1 独立 32 字节十六进制密钥}"
+      WEIYI_RELAY_ACTIVE_KEY_VERSION: "${RELAY_N1_KEY_VERSION:-1}"
+      WEIYI_RELAY_PREVIOUS_KEYS: "${RELAY_N1_PREVIOUS_KEYS:-}"
+      WEIYI_RELAY_TLS_CERT: "/etc/weiyi-relay/tls/n1-fullchain.pem"
+      WEIYI_RELAY_TLS_KEY: "/etc/weiyi-relay/tls/n1-privkey.pem"
+      RUST_LOG: "${RUST_LOG:-info}"
+    volumes:
+      - ./config/relay-n1.toml:/etc/weiyi-relay/relay.toml:ro
+      - ./tls/certs/n1-fullchain.pem:/etc/weiyi-relay/tls/n1-fullchain.pem:ro
+      - ./tls/certs/n1-privkey.pem:/etc/weiyi-relay/tls/n1-privkey.pem:ro
+      - relay_n1_data:/var/lib/weiyi-relay
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    labels:
+      com.weiyi.role: "relay-n1"
+      com.weiyi.backup: "false"
+
+  relay-n2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: weiyi-relay:${WEIYI_RELAY_VERSION:-0.1.0}
+    container_name: weiyi-relay-n2
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cpus: "1.0"
+    mem_limit: 512m
+    pids_limit: 128
+    ports:
+      - "${RELAY_N2_PORT:-8444}:8443"
+    environment:
+      WEIYI_RELAY_ID: "${RELAY_N2_ID:-relay-n2-standby}"
+      WEIYI_RELAY_BIND_ADDR: "0.0.0.0:8443"
+      WEIYI_RELAY_DATA_DIR: "/var/lib/weiyi-relay"
+      WEIYI_RELAY_SIGNING_KEY_HEX: "${RELAY_N2_SIGNING_KEY_HEX:?请设置 N2 独立 32 字节十六进制密钥}"
+      WEIYI_RELAY_ACTIVE_KEY_VERSION: "${RELAY_N2_KEY_VERSION:-1}"
+      WEIYI_RELAY_PREVIOUS_KEYS: "${RELAY_N2_PREVIOUS_KEYS:-}"
+      WEIYI_RELAY_TLS_CERT: "/etc/weiyi-relay/tls/n2-fullchain.pem"
+      WEIYI_RELAY_TLS_KEY: "/etc/weiyi-relay/tls/n2-privkey.pem"
+      RUST_LOG: "${RUST_LOG:-info}"
+    volumes:
+      - ./config/relay-n2.toml:/etc/weiyi-relay/relay.toml:ro
+      - ./tls/certs/n2-fullchain.pem:/etc/weiyi-relay/tls/n2-fullchain.pem:ro
+      - ./tls/certs/n2-privkey.pem:/etc/weiyi-relay/tls/n2-privkey.pem:ro
+      - relay_n2_data:/var/lib/weiyi-relay
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    labels:
+      com.weiyi.role: "relay-n2"
+      com.weiyi.backup: "false"
+
+# 无默认备份卷：显式声明仅用于节点本地短暂 WAL 队列，禁止接入自动快照备份策略。
+volumes:
+  relay_n1_data:
+    driver: local
+    labels:
+      com.weiyi.backup: "false"
+      com.weiyi.retention: "ephemeral-7d-max"
+  relay_n2_data:
+    driver: local
+    labels:
+      com.weiyi.backup: "false"
+      com.weiyi.retention: "ephemeral-7d-max"

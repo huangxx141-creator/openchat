@@ -1,0 +1,45 @@
+# OpenChat Relay 主节点 N1 配置模板
+# 生产环境请通过环境变量 WEIYI_RELAY_SIGNING_KEY_HEX（或 0600 权限 env 文件）注入真实密钥，
+# 严禁将生产密钥明文提交至代码仓库。
+
+relay_id = "relay-n1-primary"
+bind_addr = "0.0.0.0:8443"
+data_dir = "/var/lib/weiyi-relay/n1"
+active_key_version = 1
+
+# 占位符：实际部署时由 WEIYI_RELAY_SIGNING_KEY_HEX 覆盖（可通过 `weiyi-relay gen-secret` 生成）
+keys = []
+
+[tls]
+cert_path = "/etc/weiyi-relay/tls/n1-fullchain.pem"
+key_path = "/etc/weiyi-relay/tls/n1-privkey.pem"
+
+[limits]
+# 单封不透明密文上限：256 KiB（与 weiyi-protocol 默认常量一致）
+max_envelope_bytes = 262144
+# 临时邀请信箱单封上限：64 KiB
+temp_invite_max_payload_bytes = 65536
+# 单信箱最大未到期消息数与总字节数
+max_mailbox_messages = 1000
+max_mailbox_bytes = 16777216
+# 临时邀请信箱硬上限封顶（若令牌声明更小值，取更小值）
+max_invite_writes_cap = 16
+# 节点队列总高水位（256 MiB / 100,000 封）；达上限后拒收新单，绝不挤掉已承诺未到期旧信
+max_total_storage_bytes = 268435456
+max_total_envelopes = 100000
+# 7 天硬保留上限（毫秒）：不可配置超过 604800000
+max_retention_ms = 604800000
+# 允许客户端宣称到期时间超出 7 天的时钟容忍窗口（15 分钟，窗口内截断至 7 天，超出拒收）
+max_future_expiry_skew_ms = 900000
+# 收件箱分页参数
+default_page_limit = 50
+max_page_limit = 200
+# 限流窗口与阈值（返回 429 rate_limited + retry_after_secs）
+rate_limit_window_secs = 60
+rate_limit_post_per_window = 300
+rate_limit_get_per_window = 600
+rate_limit_receipt_per_window = 600
+# 高水位拒收时的建议退避秒数
+quota_retry_after_secs = 30
+# 后台过期信封与墓碑扫描间隔（30 秒）
+reclaim_interval_ms = 30000

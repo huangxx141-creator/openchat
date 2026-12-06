@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 深色启动底色：深墨 #111615 -->
+    <item android:drawable="@color/weiyi_launch_bg" />
+    <item
+        android:width="72dp"
+        android:height="72dp"
+        android:drawable="@drawable/ic_splash_envelope"
+        android:gravity="center" />
+</layer-list>

@@ -1,0 +1,23 @@
+[package]
+name = "weiyi-protocol"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+description = "OpenChat 共享协议契约层：外层驿站 Wire DTO、能力令牌、错误码、身份邀请、签名路由更新与端到端密文内层业务负载。"
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "rand_core"] }
+hpke-rs = { version = "0.7", features = ["rustcrypto", "std"] }
+hex = "0.4"
+hmac = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+subtle = "2"
+thiserror = "2"
+
+[dev-dependencies]
+rand_core = { version = "0.6", features = ["getrandom"] }

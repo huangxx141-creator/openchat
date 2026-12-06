@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/weiyi-protocol",
+    "crates/weiyi-relay",
+    "crates/weiyi-core",
+    "crates/weiyi-ffi",
+    "crates/weiyi-e2e",
+]
+
+# The Android preview is built explicitly with `--profile android-size`.
+# Keep the normal release profile unchanged for host binaries and benchmarks.
+[profile.android-size]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Size-oriented static library profile for the iOS preview target.
+[profile.ios-size]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

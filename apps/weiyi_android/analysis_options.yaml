@@ -1,0 +1,27 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # 兼容 Flutter 3.24+ 至 3.50+ 过渡期（3.47+ 对 flutter/material.dart 与 Color.red 标记弃用，
+    # 为同时兼容 3.24+ 与最新 stable 保留标准 material.dart 导入并忽略此项弃用提示）
+    deprecated_member_use: ignore
+    invalid_annotation_target: ignore
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    avoid_print: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+    unawaited_futures: true
+    use_build_context_synchronously: true
+    use_super_parameters: true

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OpenChat 自适应图标前景：简洁矢量信封折角 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 信封底面（浅薄荷雾白） -->
+    <path
+        android:fillColor="#DCF0E9"
+        android:pathData="M28,35 L68,35 L80,47 L80,71 C80,73.2 78.2,75 76,75 L28,75 C25.8,75 24,73.2 24,71 L24,39 C24,36.8 25.8,35 28,35 Z" />
+    <!-- 右上角折角阴影 -->
+    <path
+        android:fillColor="#B2DBD0"
+        android:pathData="M68,35 L68,47 L80,47 Z" />
+    <!-- 主外框与折角线条 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28,35 L68,35 L80,47 L80,71 C80,73.2 78.2,75 76,75 L28,75 C25.8,75 24,73.2 24,71 L24,39 C24,36.8 25.8,35 28,35 Z" />
+    <path
+        android:strokeColor="#17675E"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M68,35 L68,47 L80,47 M27,42 L52,58 L74,47" />
+</vector>
