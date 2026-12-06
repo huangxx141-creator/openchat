@@ -1,20 +1,37 @@
+<div align="center">
+
+<img src="apps/openchat_ios/Resources/Assets.xcassets/AppIcon.appiconset/OpenChat.png" alt="OpenChat Icon" width="76" />
+
 # OpenChat
 
-**简体中文** | [English](README.en.md) | [Русский](README.ru.md) | [日本語](README.ja.md)
+**面向熟人圈层与 ≤20 人小团队的去中心化、邀请制、端到端加密纯文字聊天软件**  
+*共享 Rust 核心（OpenMLS + HPKE + SQLCipher） · 零 Flutter / 零 WebView · 5.03 MiB 原生 Android & 4.41 MiB 原生 iOS*
 
-**面向熟人圈层与小团队的去中心化、邀请制、端到端加密纯文字通信软件（Android 与 iPhone 技术预览版 v1.1）**
+**简体中文** · [English](README.en.md) · [Русский](README.ru.md) · [日本語](README.ja.md)
 
-**Android 有内测 APK；iPhone 客户端有独立的 [Xcode 工程与运行说明](apps/openchat_ios/README.md)。两者都不是正式发行版。** [主任务书、两端验收记录、最新 APK 和完整路径](OPENCHAT.md)。两端共用 Rust 核心，不含 Flutter 引擎。请使用独立测试身份。
-
+[![OpenChat CI](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml)
+[![OpenChat iOS](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml)
+[![Pre-Release](https://img.shields.io/github/v/release/huangxx141-creator/openchat?include_prereleases&color=17675E)](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-17675E.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-Workspace%205%20Crates-000000.svg)](Cargo.toml)
-[![Protocol: MLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+[![E2E: OpenMLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+[![Android ARM64](https://img.shields.io/badge/Android%20ARM64-5.03%20MiB-17675E.svg)](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview)
+[![iOS Native](https://img.shields.io/badge/iOS%20Native-4.41%20MiB-17675E.svg)](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview)
+
+<br />
+
+<img src="docs/assets/openchat-preview.gif" alt="OpenChat Android & iOS Technical Preview" width="840" />
+
+[下载内测包（Android APK / iOS 归档）](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview) · [主任务书与验收索引](OPENCHAT.md) · [自建双 HTTPS 驿站](deploy/README.md) · [威胁模型](docs/threat-model.md) · [iOS 运行说明](apps/openchat_ios/README.md)
+
+</div>
+
+---
 
 OpenChat 致力于把端到端加密通信回归最克制、可审计的本质：**本地生成身份、单聊与最多 20 人群聊统一采用标准 MLS（RFC 9420 / RFC 9750）加密、通过可完全替换的自托管 HTTPS 哑驿站实现 7 天内离线补收，且关闭全部官方节点后仍可独立运行**。
 
 > **品牌与兼容标识说明**：当前产品品牌为 **OpenChat**。仓库中的 `weiyi-*` crate、`weiyi-relay`、`weiyi:v1:invite:`、`WEIYI_*` 等标识是原微驿/WeiYi 的兼容协议与部署标识，继续保留且不代表当前产品名称。
 
-> **技术预览安全提示**：当前 `v1.1` 为技术预览版，**尚未经过独立第三方密码学审计，也尚未完成跨网多台实体真机与非技术用户盲测**；首版每账号仅支持单台活动设备（Android 或 iPhone，不支持多端同时在线）且不提供云端找回。本仓库用于加密通信工程研究、自托管双驿站实验与受控内测，请勿将其用于对人身安全有高危依赖的生产场景。使用或部署前请务必阅读 [SECURITY.md](SECURITY.md) 与 [docs/threat-model.md](docs/threat-model.md)。
+> **技术预览安全提示**：当前 `v1.1`（Android `0.2.1` / iOS `0.1.0`）为技术预览版，**尚未经过独立第三方密码学审计，也尚未完成跨网多台实体真机与非技术用户盲测**；首版每账号仅支持单台活动设备（Android 或 iPhone，不支持多端同时在线）且不提供云端找回。本仓库用于加密通信工程研究、自托管双驿站实验与受控内测，请勿将其用于对人身安全有高危依赖的生产场景。使用或部署前请务必阅读 [SECURITY.md](SECURITY.md) 与 [docs/threat-model.md](docs/threat-model.md)。
 
 ---
 

@@ -350,6 +350,7 @@ adb -s "$TEST_AVD" shell am instrument -w -r im.openchat.renderprobe/im.openchat
 - [docs/acceptance-checklist.md](<docs/acceptance-checklist.md>) | 项目文档
 - [docs/adr-001-protocol.md](<docs/adr-001-protocol.md>) | 项目文档
 - [docs/api-contract.md](<docs/api-contract.md>) | 项目文档
+- [docs/assets/openchat-preview.gif](<docs/assets/openchat-preview.gif>) | 图像资源
 - [docs/licenses-and-deps.md](<docs/licenses-and-deps.md>) | 项目文档
 - [docs/scope.md](<docs/scope.md>) | 项目文档
 - [docs/state-machines.md](<docs/state-machines.md>) | 项目文档

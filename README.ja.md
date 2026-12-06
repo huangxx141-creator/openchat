@@ -1,12 +1,29 @@
+<div align="center">
+
+<img src="apps/openchat_ios/Resources/Assets.xcassets/AppIcon.appiconset/OpenChat.png" alt="OpenChat Icon" width="76" />
+
 # OpenChat
 
-[简体中文](README.md) | [English](README.en.md) | [Русский](README.ru.md) | **日本語**
+**親しい知人・最大 20 名の小規模チーム向け、招待制・分散型 E2E 暗号化テキストメッセンジャー**  
+*共通 Rust コア（OpenMLS + HPKE + SQLCipher） · Flutter / WebView 不使用 · 5.03 MiB Android & 4.41 MiB iOS*
 
-**親しい知人や小規模グループのための、招待制・分散型・エンドツーエンド暗号化テキストメッセンジャー（Android / iPhone 技術プレビュー版 v1.1）**
+[简体中文](README.md) · [English](README.en.md) · [Русский](README.ru.md) · **日本語**
 
+[![OpenChat CI](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml)
+[![OpenChat iOS](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml)
+[![Pre-Release](https://img.shields.io/github/v/release/huangxx141-creator/openchat?include_prereleases&color=17675E)](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-17675E.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-Workspace%205%20Crates-000000.svg)](Cargo.toml)
-[![Protocol: MLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+[![E2E: OpenMLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+
+<br />
+
+<img src="docs/assets/openchat-preview.gif" alt="OpenChat Android & iOS Technical Preview" width="840" />
+
+[プレビュー版をダウンロード](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview) · [仕様・索引](OPENCHAT.md) · [自己ホストリレー](deploy/README.md) · [脅威モデル](docs/threat-model.md) · [iOS ガイド](apps/openchat_ios/README.md)
+
+</div>
+
+---
 
 > **技術プレビューに関するセキュリティ上の注意**: OpenChat `v1.1`（Android `0.2.1` / iOS `0.1.0`）は**第三者機関による暗号監査を受けていない技術プレビュー版**です。独自暗号の自作を厳禁し、標準化されたオープンソース実装（`OpenMLS`、`SQLCipher`、`ed25519-dalek`、`hmac`、`sha2`、`rustls`）のみを使用していますが、複数実機による公衆網越しの結合検証および非技術者ブラインドテストは未完了です。1アカウントにつき有効端末は1台（Android または iPhone）のみで、**クラウド復元機能はありません**。身体の安全に関わる高リスク環境での本番利用は避け、事前に [SECURITY.md](SECURITY.md) と [docs/threat-model.md](docs/threat-model.md) を必ずご確認ください。
 

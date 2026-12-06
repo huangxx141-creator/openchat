@@ -1,12 +1,29 @@
+<div align="center">
+
+<img src="apps/openchat_ios/Resources/Assets.xcassets/AppIcon.appiconset/OpenChat.png" alt="OpenChat Icon" width="76" />
+
 # OpenChat
 
-[简体中文](README.md) | [English](README.en.md) | **Русский** | [日本語](README.ja.md)
+**Децентрализованный текстовый мессенджер по приглашениям со сквозным шифрованием (1-на-1 и группы до 20 участников)**  
+*Общее ядро на Rust (OpenMLS + HPKE + SQLCipher) · Без Flutter и WebView · 5.03 МиБ Android и 4.41 МиБ iOS*
 
-**Децентрализованный текстовый мессенджер по приглашениям со сквозным шифрованием для знакомых и малых групп (техническое превью v1.1 для Android и iPhone)**
+[简体中文](README.md) · [English](README.en.md) · **Русский** · [日本語](README.ja.md)
 
+[![OpenChat CI](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ci.yml)
+[![OpenChat iOS](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml/badge.svg)](https://github.com/huangxx141-creator/openchat/actions/workflows/ios.yml)
+[![Pre-Release](https://img.shields.io/github/v/release/huangxx141-creator/openchat?include_prereleases&color=17675E)](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-17675E.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-Workspace%205%20Crates-000000.svg)](Cargo.toml)
-[![Protocol: MLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+[![E2E: OpenMLS RFC 9420](https://img.shields.io/badge/E2E-OpenMLS%20RFC%209420-17675E.svg)](docs/adr-001-protocol.md)
+
+<br />
+
+<img src="docs/assets/openchat-preview.gif" alt="OpenChat Android & iOS Technical Preview" width="840" />
+
+[Скачать тестовые сборки](https://github.com/huangxx141-creator/openchat/releases/tag/v0.2.1-preview) · [Спецификация и индекс](OPENCHAT.md) · [Самохостинг реле](deploy/README.md) · [Модель угроз](docs/threat-model.md) · [Инструкция iOS](apps/openchat_ios/README.md)
+
+</div>
+
+---
 
 > **Предупреждение о статусе технического превью**: OpenChat `v1.1` (Android `0.2.1` / iOS `0.1.0`) — это **техническое превью без независимого стороннего криптографического аудита**. Несмотря на отказ от самописных криптопримитивов и использование проверенных реализаций (`OpenMLS`, `SQLCipher`, `ed25519-dalek`, `hmac`, `sha2`, `rustls`), проект ещё не прошёл полевую приёмку на нескольких физических телефонах в разных сетях и не предназначен для сценариев с угрозой жизни и безопасности. Один аккаунт привязан ровно к одному активному устройству (Android или iPhone) **без облачного восстановления**. Перед запуском изучите [SECURITY.md](SECURITY.md) и [docs/threat-model.md](docs/threat-model.md).
 
